@@ -101,6 +101,20 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px
     </figure>
   </div>
 
+  <section aria-labelledby="home-options">
+    <h2 id="home-options">打开美股行情，第一眼想知道什么？</h2>
+    <p class="description">五个首页使用同一组收盘模拟数据，进入同一详情页。以下取舍来自竞品研究和产品评审，还需要真实用户验证。</p>
+    <ol class="reading">
+      <li><b>01</b><h3><a href="index.html?home=1">紧凑概览</a></h3><p>只想扫一眼大盘时，先看哪边股票更多，再看哪边成交更多。原版用最小的空间呈现这两个答案，适合还要看指数和新闻的用户。<small><a href="https://www.fidelity.com/products/atbt/help/ActiveTraderTools_Market_Ticker_Help.html">Fidelity Market Ticker</a> 允许用户在行情条中查看上涨和下跌的股票数。</small></p></li>
+      <li><b>02</b><h3><a href="index.html?home=2">成交分布</a></h3><p>上涨股占 40.85%，成交额占 58.0%。把两种占比成对展示，再算出每只上涨股平均成交 1.84 亿美元、每只下跌股 1.03 亿美元。少数大额成交就能拉高均值，无法据此判断多数股票的成交情况。<small><a href="https://www.infinityvolume.com/breadth/US">InfinityVolume</a> 将涨跌股票数量与美元成交额放在一起。按涨跌方向比较每只股票的平均成交额是本方案的延伸。</small></p></li>
+      <li><b>03</b><h3><a href="index.html?home=3">盘中变化</a></h3><p>隔了几个小时再打开行情，用户想知道弱势何时扩散。开盘时上涨股多 77 只，收盘时下跌股多 640 只。两条曲线能区分盘中逐渐转弱与开盘就普遍下跌。若能多给一点首页空间，建议先测试这一版。<small><a href="https://chartschool.stockcharts.com/table-of-contents/index-and-market-indicator-catalog/advance-decline-indicators">StockCharts</a> 展示了如何跟踪涨跌广度。这里直接比较各时点的上涨和下跌股票数，按半小时采样。</small></p></li>
+      <li><b>04</b><h3><a href="index.html?home=4">活跃板块</a></h3><p>找活跃方向时，先按成交额选出前三个板块，再对比涨幅和板块内上涨股比例。科技占全市场成交额 32.0%，板块上涨 2.28%，内部却只有 51.8% 的股票上涨。<small>参考 <a href="https://finviz.com/groups?g=sector&amp;o=relativevolume&amp;v=140">Finviz 板块比较</a>和 <a href="https://www.tradingview.com/support/solutions/43000766446-tradingview-heatmaps-from-global-trends-to-details/">TradingView 热力图</a>。首页只选三个板块，完整热力图留在详情。</small></p></li>
+      <li><b>05</b><h3><a href="index.html?home=5">成交节奏</a></h3><p>关注短时异动的用户需要可比的基准。尾盘半小时成交 1,322 亿美元，较近 20 日同段多 24.6%。图中 14:00 的 40.4% 是相对增幅峰值，绝对成交额仍可能在其他时段更高。<small>借鉴 <a href="https://www.tradingview.com/support/solutions/43000705489-relative-volume-at-time/">TradingView 同时段相对成交量</a>的比较方式，用美元成交额计算每半小时增幅。开盘撮合单列于详情，首页从 09:30 后的首个半小时起算。</small></p></li>
+    </ol>
+    <p class="description">建议先分别向两组用户展示 01 和 03 五秒，收起页面后问「收盘涨跌哪边更多？你能判断盘中有没有反转吗？」同时记录方向答对率和误判率，再决定多占的空间是否值得。</p>
+    <a class="details" href="compare.html">对比五个首页方案</a>
+  </section>
+
   <section aria-labelledby="charts">
     <h2 id="charts">从市场全貌看到具体股票</h2>
     <p class="description">从美股首页的涨跌分布进入「涨跌与成交」。进入详情、点击回放或切换时段，整页同步播放一次。时段菜单涵盖夜盘、盘前、常规和盘后，每段独立累计同一组模拟美股的成交额。</p>
@@ -121,7 +135,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px
       <div class="row heading" aria-hidden="true"><span>产品与来源</span><span>公开功能</span><span>对原型的启发</span></div>
       <article class="row">
         <h3><a href="https://www.fidelity.com/products/atbt/help/ActiveTraderTools_Market_Ticker_Help.html" target="_blank" rel="noopener noreferrer">Fidelity</a></h3>
-        <p>桌面行情条可展示涨跌股票数和涨跌股成交量，悬停可查看详情。</p>
+        <p>桌面行情条可展示涨跌股票数、创新高和新低的股票数或涨跌股成交量。</p>
         <p class="apply"><span>设计启发　</span>沿用已有涨跌条，把详细比较留给点按后的页面。</p>
       </article>
       <article class="row">
