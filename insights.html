@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<title>涨跌家数之外，成交额能告诉我们什么？ · 美股市场概览</title>
+<title>除了涨跌股票数，成交额还能告诉我们什么？ · 美股市场概览</title>
 <style>
 :root{--blue:#215cf4;--ink:#121926;--text:#364154;--muted:#5b677c;--line:#e8ebf1;--gap:clamp(24px,4vw,48px);--side:clamp(20px,5vw,64px)}
 *{box-sizing:border-box}
@@ -97,15 +97,15 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px
 <main class="frame">
   <div class="intro">
     <p class="eyebrow">美股市场概览 · 产品研究</p>
-    <h1>涨跌家数之外，成交额能告诉我们什么？</h1>
-    <p class="lead">上涨的股票比下跌的多，交易却可能集中在没涨的股票上。把家数与成交额放在一起，用户就能看出两者的差异，再去找哪些板块最活跃。</p>
+    <h1>除了涨跌股票数，成交额还能告诉我们什么？</h1>
+    <p class="lead">上涨的股票比下跌的多，交易却可能集中在没涨的股票上。把股票数与成交额放在一起，用户就能看出两者的差异，再去找哪些板块最活跃。</p>
     <figure>
       <div class="bars">
         <div class="measure">上涨公司占比<b>49.9%</b><div class="track" aria-hidden="true"><i style="width:49.9%"></i></div></div>
         <div class="measure">上涨公司成交额占比<b>38%</b><div class="track" aria-hidden="true"><i style="width:38%"></i></div></div>
       </div>
       <figcaption>
-        在这组美股样本中，1,090 家公司里有 544 家上涨，505 家下跌，41 家持平。上涨公司接近一半，成交额却只占不到四成。
+        样本覆盖 1,090 家公司，其中 544 家的股价上涨，505 家的股价下跌，41 家的股价持平。股价上涨的公司接近一半，成交额却只占不到四成。
         <small>来自 <a href="https://www.infinityvolume.com/breadth/US" target="_blank" rel="noopener noreferrer">InfinityVolume 美股广度</a> 2026 年 12 月 22 日的日终样本。原页面随交易日更新，样本与下方原型数据相互独立。</small>
       </figcaption>
     </figure>
@@ -113,19 +113,19 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px
 
   <section aria-labelledby="charts">
     <h2 id="charts">从涨跌分布看到板块成交</h2>
-    <p class="description">美股首页用两条等宽的分布条对照涨跌家数与成交额。红色表示下跌，灰色表示平盘，绿色表示上涨。点开「涨跌与成交」，就能在同一页切换「分时成交」和「板块热力图」。切换时保留选中的时间，市场概览与板块列表都显示这一刻的数据。以下示例均为静态模拟数据。</p>
+    <p class="description">美股首页用两条等宽的分布条对照涨跌股票数与成交额。红色表示下跌，灰色表示平盘，绿色表示上涨。点开「涨跌与成交」，就能在同一页切换「分时成交」和「板块热力图」。切换时保留选中的时间，市场概览与板块列表都显示这一刻的数据。以下示例均为静态模拟数据。</p>
     <div class="charts">
       <article class="chart">
         <h3>分时成交</h3>
         <p class="question">今天交易有多活跃？上涨股占了多少成交额？</p>
-        <p>将今天的累计成交额与过去 20 个交易日同一时刻的均值对照。再比较上涨股家数占比与成交额占比。模拟收盘时，上涨股成交占 58.0%，剔除科技后降到 44.6%。用户还可以换一个板块做同样的检验。</p>
+        <p>将今天的累计成交额与过去 20 个交易日同一时刻的均值对照。再比较上涨股票的数量占比与成交额占比。模拟收盘时，上涨股成交占 58.0%，剔除科技后降到 44.6%。用户还可以换一个板块做同样的检验。</p>
         <small>适合快速核对数字。上涨股成交额统计的是当前上涨股票的全部成交，不能据此判断资金净流入。</small>
         <a href="./index.html?view=detail">查看分时成交</a>
       </article>
       <article class="chart">
         <h3>板块热力图</h3>
         <p class="question">哪些板块交易最集中？从早到晚有何变化？</p>
-        <p>按成交额或股票家数分配板块面积，用颜色表示涨跌幅。回放中，科技板块的成交占比从 19.1% 升到 32.0%。换成按家数显示，最大的色块变成医疗保健。点任一板块可查看行业和代表股。</p>
+        <p>按成交额或股票数分配板块面积，用颜色表示涨跌幅。回放中，科技板块的成交占比从 19.1% 升到 32.0%。换成按股票数显示，最大的色块变成医疗保健。点任一板块可查看行业和代表股。</p>
         <small>适合观察市场结构。回放时色块缩小表示所占份额变小，即使累计成交额还在增加，也可能出现这种情况。</small>
         <a href="./index.html?view=detail&amp;chart=map">查看板块热力图</a>
       </article>
@@ -139,7 +139,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px
       <div class="row heading" aria-hidden="true"><span>产品与来源</span><span>公开功能</span><span>对原型的启发</span></div>
       <article class="row">
         <h3><a href="https://www.fidelity.com/products/atbt/help/ActiveTraderTools_Market_Ticker_Help.html" target="_blank" rel="noopener noreferrer">Fidelity</a></h3>
-        <p>桌面行情条可展示涨跌家数和涨跌股成交量，悬停可查看详情。</p>
+        <p>桌面行情条可展示涨跌股票数和涨跌股成交量，悬停可查看详情。</p>
         <p class="apply"><span>设计启发　</span>沿用已有涨跌条，把详细比较留给点按后的页面。</p>
       </article>
       <article class="row">
@@ -150,7 +150,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px
       <article class="row">
         <h3><a href="https://www.infinityvolume.com/breadth/US" target="_blank" rel="noopener noreferrer">InfinityVolume</a></h3>
         <p>将上涨、下跌公司数与上涨公司的美元成交额占比并列，按行业继续拆分。</p>
-        <p class="apply"><span>设计启发　</span>将上涨家数占比和上涨股成交占比放在一起，方便用户看出两者的差异。</p>
+        <p class="apply"><span>设计启发　</span>将上涨股票的数量占比和上涨股成交占比放在一起，方便用户看出两者的差异。</p>
       </article>
       <article class="row">
         <h3><a href="https://cn.tradingview.com/support/solutions/43000705489/" target="_blank" rel="noopener noreferrer">TradingView</a></h3>
@@ -159,8 +159,8 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px
       </article>
       <article class="row">
         <h3><a href="https://chartschool.stockcharts.com/table-of-contents/index-and-market-indicator-catalog/stockcharts-ad-volume-percent" target="_blank" rel="noopener noreferrer">StockCharts</a></h3>
-        <p>对指数和行业统计涨跌家数与成交股数，收盘后发布净上涨成交量占比等指标。</p>
-        <p class="apply"><span>设计启发　</span>用行业内上涨家数和总家数说明参与度，避免用户把板块上涨理解为普涨。</p>
+        <p>对指数和行业统计涨跌股票数与成交股数，收盘后发布净上涨成交量占比等指标。</p>
+        <p class="apply"><span>设计启发　</span>用行业内上涨股票数和股票总数说明参与度，避免用户把板块上涨理解为普涨。</p>
       </article>
       <article class="row">
         <h3><a href="https://support.futunn.com/topic540?from_platform=1&amp;lang=zh-cn" target="_blank" rel="noopener noreferrer">富途牛牛</a></h3>
@@ -185,7 +185,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px
     <p class="description">邀请习惯盘中看盘和收盘复盘的用户，从美股首页开始，独立完成以下任务。观察他们如何在图表间切换，再询问判断依据。</p>
     <ol>
       <li><b>01</b><h3>先看美股首页五秒。今天哪边的股票更多？想看成交详情，会点哪里？</h3><p>记录涨跌方向答对率、首次点击命中率，以及找到入口所需的时间。</p></li>
-      <li><b>02</b><h3>选一个早盘时点，判断当时的交易是否比平时活跃。上涨股的成交占比和家数占比，哪一个更高？</h3><p>记录能否说明对比时点、读对两种占比，以及误把成交额理解成净流入的人数。</p></li>
+      <li><b>02</b><h3>选一个早盘时点，判断当时的交易是否比平时活跃。上涨股的成交占比和数量占比，哪一个更高？</h3><p>记录能否说明对比时点、读对两种占比，以及误把成交额理解成净流入的人数。</p></li>
       <li><b>03</b><h3>找出同一时点成交额最大的板块。它的股票数量也最多吗？到收盘时，它的成交份额怎么变了？</h3><p>观察用户切换图表时是否留意到时间没变。记录回放任务完成率、份额判断准确率和把面积当成涨幅的次数。</p></li>
     </ol>
   </section>
