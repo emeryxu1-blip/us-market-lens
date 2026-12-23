@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<title>涨跌家数之外，成交额能告诉我们什么？ · 美股市场概览</title>
+<style>
+:root{--blue:#215cf4;--ink:#121926;--text:#364154;--muted:#5b677c;--line:#e8ebf1;--gap:clamp(24px,4vw,48px);--side:clamp(20px,5vw,64px)}
+*{box-sizing:border-box}
+body{margin:0;background:white;color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#a5bafc}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:2px}
+a:hover{text-decoration-color:currentColor}
+.frame{width:min(100%, calc(956px + var(--side)*2));margin-inline:auto;padding-inline:max(var(--side),env(safe-area-inset-left)) max(var(--side),env(safe-area-inset-right))}
+header{border-bottom:1px solid var(--line)}
+nav,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:20px}
+nav{min-height:60px}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:14px;font-weight:550}
+nav a:hover,footer a:hover{text-decoration:underline}
+nav .links a{color:var(--text)}
+h1,h2,h3,p,figure,ol{margin:0}
+h1,h2,h3{font-weight:680;line-height:1.38;text-wrap:balance}
+p{color:var(--text);text-wrap:pretty}
+.intro{padding-top:clamp(36px,6vw,76px)}
+.eyebrow{font-size:14px;color:var(--blue);font-weight:600}
+h1{font-size:clamp(28px,4.3vw,42px);letter-spacing:-.035em;margin:10px 0 14px}
+.lead{max-width:41em;font-size:clamp(16px,1.8vw,18px)}
+figure{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:center;margin-top:28px;padding:28px 30px;background:#f6f8fc;border-radius:14px}
+figcaption{font-size:15px;color:var(--text)}
+small{display:block;color:var(--muted);font-size:13px;line-height:1.65}
+figcaption small{margin-top:10px}
+.bars{display:grid;gap:18px}
+.measure{display:grid;grid-template-columns:auto 1fr;align-items:baseline;line-height:1.4;font-size:14px;font-weight:500;row-gap:7px}
+.measure b{text-align:right;letter-spacing:-.025em;font-size:20px;font-weight:680}
+.track{grid-column:span 2;height:8px;border-radius:2px;background:#dfe5ef}
+.track i{display:block;height:100%;background:var(--blue);border-radius:2px}
+section{margin-top:clamp(44px,6vw,68px)}
+h2{font-size:clamp(22px,2.8vw,26px);letter-spacing:-.025em}
+.description{margin-top:9px;font-size:15px;color:var(--muted)}
+.variants{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:24px}
+.variant{display:flex;flex-direction:column;align-items:flex-start;border-top:2px solid var(--ink);padding-top:18px}
+.variant h3{font-size:21px;letter-spacing:-.025em}
+.variant h3 span{margin-right:12px;color:var(--blue);font-size:19px}
+.variant p{margin-top:10px;font-size:15px}
+.variant .question{font-weight:600;color:var(--ink);font-size:17px}
+.variant small{margin:12px 0 20px;font-size:14px}
+.variant a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--blue);color:white;padding:8px 18px;margin-top:auto;text-decoration:none;font-size:15px;border-radius:8px;font-weight:570}
+.variant a:hover{background:#1649ce}
+.row{display:grid;grid-template-columns:1.1fr 2.45fr 2fr;gap:0 24px;padding:17px 0;border-top:1px solid var(--line);font-size:15px}
+.heading{font-size:13px;color:var(--muted);padding:10px 0 9px;border-top:none;margin-top:14px}
+.row h3{font-weight:600;font-size:15px;line-height:1.72}
+.row .apply{color:var(--muted)}
+.row .apply span{display:none}
+ol{list-style:none;padding:0;margin-top:22px}
+li{display:grid;grid-template-columns:38px 1.15fr 1fr;gap:0 18px;border-top:1px solid var(--line);padding:19px 0}
+li b{font-size:15px;color:var(--blue);font-weight:600}
+li h3{font-size:16px;font-weight:570;line-height:1.64}
+li p{font-size:15px;color:var(--muted)}
+footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px + env(safe-area-inset-bottom));flex-wrap:wrap;gap:8px}
+@media(max-width:760px){
+  figure,.variants{grid-template-columns:1fr}
+  figure{padding:20px;gap:18px;margin-top:22px}
+  .bars{gap:12px}
+  figcaption{font-size:14px}
+  .variants{gap:32px}
+  .row{display:block;padding-block:20px}
+  .heading{display:none}
+  .row h3{font-size:16px;margin-bottom:7px}
+  .row .apply{margin-top:7px}
+  .row .apply span{display:inline;font-weight:600}
+  .references{margin-top:18px}
+  li{grid-template-columns:26px 1fr;gap:6px}
+  li p{grid-column:2}
+  .variant{padding-top:16px}
+  .variant small{margin-bottom:16px}
+}
+@media(max-width:420px){
+  nav{min-height:52px}
+  nav,.links{gap:14px}
+  .intro{padding-top:30px}
+  footer .links{width:100%}
+}
+@media print{nav,footer,.variant a{display:none}.intro{padding-top:0}.row,li,.variant,figure{break-inside:avoid}.track,.track i{print-color-adjust:exact}section{margin-top:24px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="frame" aria-label="原型导航">
+    <a href="./index.html">返回原型首页</a>
+    <div class="links">
+      <a href="./breadth.html?view=detail" aria-label="方案 A 涨跌与成交">方案 A</a>
+      <a href="./heatmap.html?view=detail" aria-label="方案 B 成交热力图">方案 B</a>
+    </div>
+  </nav>
+</header>
+<main class="frame">
+  <div class="intro">
+    <p class="eyebrow">美股市场概览 · 产品研究</p>
+    <h1>涨跌家数之外，成交额能告诉我们什么？</h1>
+    <p class="lead">上涨的股票比下跌的多，交易却可能集中在没涨的股票上。把家数与成交额放在一起，用户就能看出两者的差异，再去找哪些板块最活跃。</p>
+    <figure>
+      <div class="bars">
+        <div class="measure">上涨公司占比<b>49.9%</b><div class="track" aria-hidden="true"><i style="width:49.9%"></i></div></div>
+        <div class="measure">上涨公司成交额占比<b>38%</b><div class="track" aria-hidden="true"><i style="width:38%"></i></div></div>
+      </div>
+      <figcaption>
+        在这组美股样本中，1,090 家公司里有 544 家上涨，505 家下跌，41 家持平。上涨公司接近一半，成交额却只占不到四成。
+        <small>来自 <a href="https://www.infinityvolume.com/breadth/US" target="_blank" rel="noopener noreferrer">InfinityVolume 美股广度</a> 2026 年 12 月 22 日的日终样本。原页面随交易日更新，样本与下方原型数据相互独立。</small>
+      </figcaption>
+    </figure>
+  </div>
+
+  <section aria-labelledby="variants">
+    <h2 id="variants">同一条涨跌栏，两种看盘方式</h2>
+    <p class="description">两版使用同一套静态模拟数据。美股首页仅在涨跌条下增加一行，点开后再展开分析。</p>
+    <div class="variants">
+      <article class="variant">
+        <h3><span>A</span>涨跌与成交</h3>
+        <p class="question">今天交易有多活跃？上涨股占了多少成交额？</p>
+        <p>将今天的累计成交额与过去 20 个交易日同一时刻的均值对照。再比较上涨股家数占比与成交额占比。模拟收盘时，上涨股成交占 58.0%，剔除科技后降到 44.6%。用户还可以换一个板块做同样的检验。</p>
+        <small>适合快速核对数字。上涨股成交额统计的是当前上涨股票的全部成交，不能据此判断资金净流入。</small>
+        <a href="./breadth.html?view=detail">体验涨跌与成交</a>
+      </article>
+      <article class="variant">
+        <h3><span>B</span>成交热力图</h3>
+        <p class="question">哪些板块交易最集中？从早到晚有何变化？</p>
+        <p>按成交额或股票家数分配板块面积，用颜色表示涨跌幅。回放中，科技板块的成交占比从 19.1% 升到 32.0%。换成按家数显示，最大的色块变成医疗保健。点任一板块可查看行业和代表股。</p>
+        <small>适合观察市场结构。回放时色块缩小表示所占份额变小，即使累计成交额还在增加，也可能出现这种情况。</small>
+        <a href="./heatmap.html?view=detail">体验成交热力图</a>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="research">
+    <h2 id="research">八款产品如何呈现市场全貌</h2>
+    <p class="description">产品名称链接到公开页面或官方说明。以下设计取舍是对原型的建议，尚待用户验证。</p>
+    <div class="references">
+      <div class="row heading" aria-hidden="true"><span>产品与来源</span><span>公开功能</span><span>对原型的启发</span></div>
+      <article class="row">
+        <h3><a href="https://www.fidelity.com/products/atbt/help/ActiveTraderTools_Market_Ticker_Help.html" target="_blank" rel="noopener noreferrer">Fidelity</a></h3>
+        <p>桌面行情条可展示涨跌家数和涨跌股成交量，悬停可查看详情。</p>
+        <p class="apply"><span>设计启发　</span>沿用已有涨跌条，把详细比较留给点按后的页面。</p>
+      </article>
+      <article class="row">
+        <h3><a href="https://www.cboe.com/us/equities/market_share/market/" target="_blank" rel="noopener noreferrer">Cboe</a></h3>
+        <p>美股市场总览区分成交股数和美元成交额，并列出各交易场所的份额。</p>
+        <p class="apply"><span>设计启发　</span>首页用美元表达交易规模，便于合并股价差异较大的股票。</p>
+      </article>
+      <article class="row">
+        <h3><a href="https://www.infinityvolume.com/breadth/US" target="_blank" rel="noopener noreferrer">InfinityVolume</a></h3>
+        <p>将上涨、下跌公司数与上涨公司的美元成交额占比并列，按行业继续拆分。</p>
+        <p class="apply"><span>设计启发　</span>在 A 版对齐两种占比，让用户发现上涨覆盖面和成交分布的差异。</p>
+      </article>
+      <article class="row">
+        <h3><a href="https://cn.tradingview.com/support/solutions/43000705489/" target="_blank" rel="noopener noreferrer">TradingView</a></h3>
+        <p>相对成交量可对比历史同刻的累计股数。其<a href="https://www.tradingview.com/support/solutions/43000707144-how-to-set-up-a-heatmap-what-is-size-by-and-color-by/" target="_blank" rel="noopener noreferrer">热力图</a>也允许分别设置面积和颜色。</p>
+        <p class="apply"><span>设计启发　</span>A 版把同刻比较用于成交额，选择 20 日作参照。B 版切换面积时保持颜色含义不变。</p>
+      </article>
+      <article class="row">
+        <h3><a href="https://chartschool.stockcharts.com/table-of-contents/index-and-market-indicator-catalog/stockcharts-ad-volume-percent" target="_blank" rel="noopener noreferrer">StockCharts</a></h3>
+        <p>对指数和行业统计涨跌家数与成交股数，收盘后发布净上涨成交量占比等指标。</p>
+        <p class="apply"><span>设计启发　</span>用行业内上涨家数和总家数说明参与度，避免用户把板块上涨理解为普涨。</p>
+      </article>
+      <article class="row">
+        <h3><a href="https://support.futunn.com/topic540?from_platform=1&amp;lang=zh-cn" target="_blank" rel="noopener noreferrer">富途牛牛</a></h3>
+        <p>美股热力图可按市值或成交额绘制板块面积，点击板块查看成分股和资讯。</p>
+        <p class="apply"><span>设计启发　</span>手机首屏先保留板块名称和涨跌幅，用户选中后再展示内部结构。</p>
+      </article>
+      <article class="row">
+        <h3><a href="https://heatmapreplay.com/learn/how-to-use-rotational-maps-and-replay-tools" target="_blank" rel="noopener noreferrer">Heatmap Replay</a></h3>
+        <p>按时间回放美股指数成分的变化。色块面积可跟随截至当时的累计美元成交额变化。</p>
+        <p class="apply"><span>设计启发　</span>把时间和金额放在一起。让用户能暂停比较两个时点，避免只记住收盘格局。</p>
+      </article>
+      <article class="row">
+        <h3><a href="https://marketchameleon.com/Learn/market-insights" target="_blank" rel="noopener noreferrer">Market Chameleon</a></h3>
+        <p>对比不同时期的分时段日均成交额，并列出最活跃的十只标的及各自成交占比。</p>
+        <p class="apply"><span>设计启发　</span>用份额解释交易集中程度。查看代表股时，保留所属板块作为参照。</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="tests">
+    <h2 id="tests">如何验证用户真的看懂了</h2>
+    <p class="description">邀请习惯盘中看盘和收盘复盘的用户，轮换 A、B 两版的体验顺序。先让他们独立完成任务，再询问依据。</p>
+    <ol>
+      <li><b>01</b><h3>先看美股首页五秒。今天哪边的股票更多？想看成交详情，会点哪里？</h3><p>记录涨跌方向答对率、首次点击命中率，以及找到入口所需的时间。</p></li>
+      <li><b>02</b><h3>在 A 版判断今天是否比平时活跃。上涨股的成交占比和家数占比，哪一个更高？</h3><p>记录能否说明对比时点、读对两种占比，以及误把成交额理解成净流入的人数。</p></li>
+      <li><b>03</b><h3>在 B 版找出成交额最大的板块。它的股票数量也最多吗？早盘和收盘相比，成交份额怎么变了？</h3><p>记录切换面积与回放的独立完成率、份额判断准确率，以及把面积当成涨幅的次数。</p></li>
+    </ol>
+  </section>
+  <footer>
+    <a href="./index.html">返回原型首页</a>
+    <div class="links"><a href="./breadth.html?view=detail">A · 涨跌与成交</a><a href="./heatmap.html?view=detail">B · 成交热力图</a></div>
+  </footer>
+</main>
+</body>
+</html>
