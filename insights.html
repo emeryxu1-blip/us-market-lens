@@ -9,7 +9,7 @@
 <style>
 :root{--blue:#215cf4;--ink:#121926;--text:#364154;--muted:#5b677c;--line:#e8ebf1;--gap:clamp(24px,4vw,48px);--side:clamp(20px,5vw,64px)}
 *{box-sizing:border-box}
-body{margin:0;background:white;color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+body{margin:0;background:white;color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-text-size-adjust:100%;font-chart-numeric:tabular-nums}
 a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#a5bafc}
 a:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:2px}
 a:hover{text-decoration-color:currentColor}
@@ -39,15 +39,14 @@ figcaption small{margin-top:10px}
 section{margin-top:clamp(44px,6vw,68px)}
 h2{font-size:clamp(22px,2.8vw,26px);letter-spacing:-.025em}
 .description{margin-top:9px;font-size:15px;color:var(--muted)}
-.variants{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:24px}
-.variant{display:flex;flex-direction:column;align-items:flex-start;border-top:2px solid var(--ink);padding-top:18px}
-.variant h3{font-size:21px;letter-spacing:-.025em}
-.variant h3 span{margin-right:12px;color:var(--blue);font-size:19px}
-.variant p{margin-top:10px;font-size:15px}
-.variant .question{font-weight:600;color:var(--ink);font-size:17px}
-.variant small{margin:12px 0 20px;font-size:14px}
-.variant a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--blue);color:white;padding:8px 18px;margin-top:auto;text-decoration:none;font-size:15px;border-radius:8px;font-weight:570}
-.variant a:hover{background:#1649ce}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:24px}
+.chart{display:flex;flex-direction:column;align-items:flex-start;border-top:2px solid var(--ink);padding-top:18px}
+.chart h3{font-size:21px;letter-spacing:-.025em}
+.chart p{margin-top:10px;font-size:15px}
+.chart .question{font-weight:600;color:var(--ink);font-size:17px}
+.chart small{margin:12px 0 20px;font-size:14px}
+.chart a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--blue);color:white;padding:8px 18px;margin-top:auto;text-decoration:none;font-size:15px;border-radius:8px;font-weight:570}
+.chart a:hover{background:#1649ce}
 .row{display:grid;grid-template-columns:1.1fr 2.45fr 2fr;gap:0 24px;padding:17px 0;border-top:1px solid var(--line);font-size:15px}
 .heading{font-size:13px;color:var(--muted);padding:10px 0 9px;border-top:none;margin-top:14px}
 .row h3{font-weight:600;font-size:15px;line-height:1.72}
@@ -60,11 +59,11 @@ li h3{font-size:16px;font-weight:570;line-height:1.64}
 li p{font-size:15px;color:var(--muted)}
 footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px + env(safe-area-inset-bottom));flex-wrap:wrap;gap:8px}
 @media(max-width:760px){
-  figure,.variants{grid-template-columns:1fr}
+  figure,.charts{grid-template-columns:1fr}
   figure{padding:20px;gap:18px;margin-top:22px}
   .bars{gap:12px}
   figcaption{font-size:14px}
-  .variants{gap:32px}
+  .charts{gap:32px}
   .row{display:block;padding-block:20px}
   .heading{display:none}
   .row h3{font-size:16px;margin-bottom:7px}
@@ -73,8 +72,8 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px
   .references{margin-top:18px}
   li{grid-template-columns:26px 1fr;gap:6px}
   li p{grid-column:2}
-  .variant{padding-top:16px}
-  .variant small{margin-bottom:16px}
+  .chart{padding-top:16px}
+  .chart small{margin-bottom:16px}
 }
 @media(max-width:420px){
   nav{min-height:52px}
@@ -82,7 +81,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px
   .intro{padding-top:30px}
   footer .links{width:100%}
 }
-@media print{nav,footer,.variant a{display:none}.intro{padding-top:0}.row,li,.variant,figure{break-inside:avoid}.track,.track i{print-color-adjust:exact}section{margin-top:24px}}
+@media print{nav,footer,.chart a{display:none}.intro{padding-top:0}.row,li,.chart,figure{break-inside:avoid}.track,.track i{print-color-adjust:exact}section{margin-top:24px}}
 </style>
 </head>
 <body>
@@ -90,8 +89,8 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px
   <nav class="frame" aria-label="原型导航">
     <a href="./index.html">返回原型首页</a>
     <div class="links">
-      <a href="./breadth.html?view=detail" aria-label="方案 A 涨跌与成交">方案 A</a>
-      <a href="./heatmap.html?view=detail" aria-label="方案 B 成交热力图">方案 B</a>
+      <a href="./index.html?view=detail">分时成交</a>
+      <a href="./index.html?view=detail&amp;chart=map">板块热力图</a>
     </div>
   </nav>
 </header>
@@ -112,23 +111,23 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px
     </figure>
   </div>
 
-  <section aria-labelledby="variants">
-    <h2 id="variants">同一张涨跌分布表，两种看盘方式</h2>
-    <p class="description">两版使用同一套静态模拟数据。首页按下跌、平盘、上涨对齐家数和成交占比。点开后保留相同的分布，再展开分时图或板块热力图。</p>
-    <div class="variants">
-      <article class="variant">
-        <h3><span>A</span>涨跌与成交</h3>
+  <section aria-labelledby="charts">
+    <h2 id="charts">从涨跌分布看到板块成交</h2>
+    <p class="description">美股首页用两条等宽的分布条对照涨跌家数与成交额。红色表示下跌，灰色表示平盘，绿色表示上涨。点开「涨跌与成交」，就能在同一页切换「分时成交」和「板块热力图」。切换时保留选中的时间，市场概览与板块列表都显示这一刻的数据。以下示例均为静态模拟数据。</p>
+    <div class="charts">
+      <article class="chart">
+        <h3>分时成交</h3>
         <p class="question">今天交易有多活跃？上涨股占了多少成交额？</p>
         <p>将今天的累计成交额与过去 20 个交易日同一时刻的均值对照。再比较上涨股家数占比与成交额占比。模拟收盘时，上涨股成交占 58.0%，剔除科技后降到 44.6%。用户还可以换一个板块做同样的检验。</p>
         <small>适合快速核对数字。上涨股成交额统计的是当前上涨股票的全部成交，不能据此判断资金净流入。</small>
-        <a href="./breadth.html?view=detail">体验涨跌与成交</a>
+        <a href="./index.html?view=detail">查看分时成交</a>
       </article>
-      <article class="variant">
-        <h3><span>B</span>成交热力图</h3>
+      <article class="chart">
+        <h3>板块热力图</h3>
         <p class="question">哪些板块交易最集中？从早到晚有何变化？</p>
         <p>按成交额或股票家数分配板块面积，用颜色表示涨跌幅。回放中，科技板块的成交占比从 19.1% 升到 32.0%。换成按家数显示，最大的色块变成医疗保健。点任一板块可查看行业和代表股。</p>
         <small>适合观察市场结构。回放时色块缩小表示所占份额变小，即使累计成交额还在增加，也可能出现这种情况。</small>
-        <a href="./heatmap.html?view=detail">体验成交热力图</a>
+        <a href="./index.html?view=detail&amp;chart=map">查看板块热力图</a>
       </article>
     </div>
   </section>
@@ -151,12 +150,12 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px
       <article class="row">
         <h3><a href="https://www.infinityvolume.com/breadth/US" target="_blank" rel="noopener noreferrer">InfinityVolume</a></h3>
         <p>将上涨、下跌公司数与上涨公司的美元成交额占比并列，按行业继续拆分。</p>
-        <p class="apply"><span>设计启发　</span>在 A 版对齐两种占比，让用户发现上涨覆盖面和成交分布的差异。</p>
+        <p class="apply"><span>设计启发　</span>将上涨家数占比和上涨股成交占比放在一起，方便用户看出两者的差异。</p>
       </article>
       <article class="row">
         <h3><a href="https://cn.tradingview.com/support/solutions/43000705489/" target="_blank" rel="noopener noreferrer">TradingView</a></h3>
         <p>相对成交量可对比历史同刻的累计股数。其<a href="https://www.tradingview.com/support/solutions/43000707144-how-to-set-up-a-heatmap-what-is-size-by-and-color-by/" target="_blank" rel="noopener noreferrer">热力图</a>也允许分别设置面积和颜色。</p>
-        <p class="apply"><span>设计启发　</span>A 版把同刻比较用于成交额，选择 20 日作参照。B 版切换面积时保持颜色含义不变。</p>
+        <p class="apply"><span>设计启发　</span>分时图用过去 20 个交易日同一时刻的平均成交额作参照。热力图切换面积时保持颜色含义不变。</p>
       </article>
       <article class="row">
         <h3><a href="https://chartschool.stockcharts.com/table-of-contents/index-and-market-indicator-catalog/stockcharts-ad-volume-percent" target="_blank" rel="noopener noreferrer">StockCharts</a></h3>
@@ -183,16 +182,16 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px 0 calc(22px
 
   <section aria-labelledby="tests">
     <h2 id="tests">如何验证用户真的看懂了</h2>
-    <p class="description">邀请习惯盘中看盘和收盘复盘的用户，轮换 A、B 两版的体验顺序。先让他们独立完成任务，再询问依据。</p>
+    <p class="description">邀请习惯盘中看盘和收盘复盘的用户，从美股首页开始，独立完成以下任务。观察他们如何在图表间切换，再询问判断依据。</p>
     <ol>
       <li><b>01</b><h3>先看美股首页五秒。今天哪边的股票更多？想看成交详情，会点哪里？</h3><p>记录涨跌方向答对率、首次点击命中率，以及找到入口所需的时间。</p></li>
-      <li><b>02</b><h3>在 A 版判断今天是否比平时活跃。上涨股的成交占比和家数占比，哪一个更高？</h3><p>记录能否说明对比时点、读对两种占比，以及误把成交额理解成净流入的人数。</p></li>
-      <li><b>03</b><h3>在 B 版找出成交额最大的板块。它的股票数量也最多吗？早盘和收盘相比，成交份额怎么变了？</h3><p>记录切换面积与回放的独立完成率、份额判断准确率，以及把面积当成涨幅的次数。</p></li>
+      <li><b>02</b><h3>选一个早盘时点，判断当时的交易是否比平时活跃。上涨股的成交占比和家数占比，哪一个更高？</h3><p>记录能否说明对比时点、读对两种占比，以及误把成交额理解成净流入的人数。</p></li>
+      <li><b>03</b><h3>找出同一时点成交额最大的板块。它的股票数量也最多吗？到收盘时，它的成交份额怎么变了？</h3><p>观察用户切换图表时是否留意到时间没变。记录回放任务完成率、份额判断准确率和把面积当成涨幅的次数。</p></li>
     </ol>
   </section>
   <footer>
     <a href="./index.html">返回原型首页</a>
-    <div class="links"><a href="./breadth.html?view=detail">A · 涨跌与成交</a><a href="./heatmap.html?view=detail">B · 成交热力图</a></div>
+    <div class="links"><a href="./index.html?view=detail">分时成交</a><a href="./index.html?view=detail&amp;chart=map">板块热力图</a></div>
   </footer>
 </main>
 </body>
